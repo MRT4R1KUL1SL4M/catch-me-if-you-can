@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রাগ ভাঙানোর গেম</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Clean and elegant font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fff1f2; /* Soft pink/rose background */
+        }
+
+        /* Clean shadow for the card */
+        .clean-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px -10px rgba(225, 29, 72, 0.15);
+            border: 1px solid rgba(225, 29, 72, 0.05);
+        }
+
+        /* Button transitions */
+        #yes-btn {
+            transition: left 0.3s cubic-bezier(0.25, 1, 0.5, 1), top 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Floating icon animation */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+        .floating-icon {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            color: #f43f5e;
+            animation: floatUp 4s ease-in forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center overflow-hidden relative selection:bg-rose-200">
+
+    <!-- Game Card -->
+    <div id="game-card" class="clean-card z-10 p-10 md:p-12 max-w-md w-full mx-4 text-center">
+        
+        <!-- Sad Icon -->
+        <div class="flex justify-center mb-6 text-rose-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 15h8"></path>
+                <line x1="9" x2="9.01" y1="9" y2="9"></line>
+                <line x1="15" x2="15.01" y1="9" y2="9"></line>
+            </svg>
+        </div>
+
+        <h1 class="text-3xl font-bold mb-8 text-gray-800 leading-snug">
+            তুমি কি আমার উপর এখনো রেগে আছো?
+        </h1>
+        
+        <div class="flex justify-center gap-4 h-14 relative">
+            <!-- 'Yes' button (Simple outline design) -->
+            <button id="yes-btn" class="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 border-2 border-gray-200 font-semibold py-2 px-6 rounded-xl shadow-sm text-lg z-20">
+                <!-- Frown Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-500"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="9" x2="9.01" y1="9" y2="9"></line><line x1="15" x2="15.01" y1="9" y2="9"></line></svg>
+                হ্যাঁ
+            </button>
+            
+            <!-- 'No' button (Solid primary color) -->
+            <button id="no-btn" class="flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 px-8 rounded-xl shadow-md shadow-rose-200 text-lg z-10 transition-transform active:scale-95">
+                <!-- Heart Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                না
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="success-screen" class="hidden clean-card flex-col items-center justify-center text-center z-10 p-10 md:p-12 max-w-md mx-4">
+        
+        <!-- Smile Icon -->
+        <div class="flex justify-center mb-6 text-emerald-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" x2="9.01" y1="9" y2="9"></line>
+                <line x1="15" x2="15.01" y1="9" y2="9"></line>
+            </svg>
+        </div>
+
+        <h1 class="text-4xl font-extrabold mb-4 text-gray-800">
+            আমি জানতাম!
+        </h1>
+        <p class="text-lg text-gray-600 font-medium bg-rose-50 px-6 py-3 rounded-xl border border-rose-100">
+            চলো এবার ফুচকা খেতে যাই!
+        </p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const gameCard = document.getElementById('game-card');
+        const successScreen = document.getElementById('success-screen');
+
+        // Logic to move the button away
+        function moveButton() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = yesBtn.offsetWidth;
+            const btnHeight = yesBtn.offsetHeight;
+
+            // Moving the button outside the card (to body) so it doesn't get hidden
+            if (yesBtn.parentElement !== document.body) {
+                document.body.appendChild(yesBtn);
+                yesBtn.style.position = 'fixed';
+                yesBtn.style.zIndex = '9999';
+            }
+
+            // Random position within the screen boundaries
+            const randomX = Math.max(20, Math.floor(Math.random() * (windowWidth - btnWidth - 40)));
+            const randomY = Math.max(20, Math.floor(Math.random() * (windowHeight - btnHeight - 40)));
+
+            yesBtn.style.left = randomX + 'px';
+            yesBtn.style.top = randomY + 'px';
+        }
+
+        yesBtn.addEventListener('mouseover', moveButton);
+        yesBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Success event
+        noBtn.addEventListener('click', () => {
+            gameCard.style.display = 'none';
+            yesBtn.style.display = 'none'; // Completely hiding the 'Yes' button
+            successScreen.classList.remove('hidden');
+            successScreen.classList.add('flex');
+            
+            // Cute entry animation
+            successScreen.animate([
+                { transform: 'scale(0.9)', opacity: 0 },
+                { transform: 'scale(1)', opacity: 1 }
+            ], { duration: 400, easing: 'ease-out' });
+
+            createFloatingIcons();
+        });
+
+        // Beautiful floating icons on success screen (instead of emojis)
+        function createFloatingIcons() {
+            // Heart SVG string
+            const heartSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`;
+            
+            let iconCount = 0;
+            const interval = setInterval(() => {
+                if(iconCount > 20) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                const iconDiv = document.createElement('div');
+                iconDiv.innerHTML = heartSVG;
+                iconDiv.classList.add('floating-icon');
+                
+                iconDiv.style.left = Math.random() * 100 + 'vw';
+                iconDiv.style.bottom = '-50px';
+                
+                // Randomly scale the icon size slightly
+                const scale = Math.random() * 1 + 0.5;
+                iconDiv.style.transform = `scale(${scale})`;
+                
+                document.body.appendChild(iconDiv);
+
+                setTimeout(() => iconDiv.remove(), 4000);
+                iconCount++;
+            }, 150);
+        }
+    </script>
+</body>
+</html>
